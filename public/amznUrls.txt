@@ -428,3 +428,11 @@
 {"url":"https://www.amazon.co.jp/dp/B0CPLLJJBZ","title":"〈情報的世界観〉の哲学：量子コンピュータ・メタヴァース・生成AI","bylineInfo":"大黒岳彦(著)","imgUrl":"https://m.media-amazon.com/images/I/81iz7oDeF3L._SY385_.jpg"}
 {"url":"https://www.amazon.co.jp/dp/B0BXL8P4SC","title":"90歳までに使い切る　お金の賢い減らし方 (光文社新書)","bylineInfo":"大江英樹(著)","imgUrl":"https://m.media-amazon.com/images/I/71hTjDYqUeL._SY425_.jpg"}
 {"url":"https://www.amazon.co.jp/dp/B0BPM2PJLP","title":"「未来」とは何か：１秒先から宇宙の終わりまでを見通すビッグ・クエスチョン (NewsPicksパブリッシング)","bylineInfo":"デイビッド・クリスチャン(著),水谷淳(翻訳),鍛原多惠子(翻訳)&0その他","imgUrl":"https://m.media-amazon.com/images/I/71LumWK3r7L._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/4761529520","title":"デンマークの建築: サステナブルで快楽的なデザインで社会を導く","bylineInfo":"山下朋文(著,編集),蒔田智則(著,編集),森田美紀(著),金田泰裕(著),岡村彩(著),宇田川裕喜(著)&2その他形式:単行本（ソフトカバー）","imgUrl":"https://m.media-amazon.com/images/I/81wCgwZ7UeL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/4334923704","title":"猫の建築家","bylineInfo":"森博嗣(著),佐久間真人(イラスト),越智めぐみ(翻訳)&0その他形式:単行本","imgUrl":"https://m.media-amazon.com/images/I/819ZgR04RPL._SY342_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0GXGZ954W","title":"輸送艦 給糧艦 測量艦 標的艦 他 新装版 (光人社ＮＦ文庫)","bylineInfo":"大内建二(著)","imgUrl":"https://m.media-amazon.com/images/I/8140XFVWkhL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0GNRLXBG6","title":"クマは都心に現れるのか？ (扶桑社ＢＯＯＫＳ新書)","bylineInfo":"小池伸介(著)","imgUrl":"https://m.media-amazon.com/images/I/81EVECskZGL._SY425_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0H5PS675B","title":"AIのトリセツ (扶桑社ＢＯＯＫＳ新書)","bylineInfo":"黒川伊保子(著)","imgUrl":"https://m.media-amazon.com/images/I/71T4NHagUWL._SY425_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B09LVJC8QK","title":"戦略思想史入門　──孫子からリデルハートまで (ちくま新書)","bylineInfo":"西田陽一(著)","imgUrl":"https://m.media-amazon.com/images/I/71QplCdp3hL._SY425_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0H6B1FWBG","title":"鳥たちはなぜ都会を選んだのか 都市鳥ウォッチング図鑑","bylineInfo":"柴田佳秀(著),安斉俊(イラスト)","imgUrl":"https://m.media-amazon.com/images/I/91a6-K8IAVL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0B3RHWX75","title":"押す図鑑　ボタン　～気になるコレクション～","bylineInfo":"西村まさゆき(著,編集)","imgUrl":"https://m.media-amazon.com/images/I/71N0Xv9AwNL._SY385_.jpg"}

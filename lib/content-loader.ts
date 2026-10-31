@@ -58,6 +58,7 @@ const readContentFile = async ({ fs, slug, dirname = '', filename }: { fs: any, 
 
   const description = content
     .replace(/<[^>]+>/g, '')
+    .replace(/https?:\/\/\S+/g, '')
     .replace(/\s+/g, ' ')
     .trim()
     .substring(0, 200)
