@@ -18,8 +18,38 @@ const ignored = [
 ];
 
 export default defineConfig({
+  run: {
+    cache: {
+      scripts: false,
+      tasks: true,
+    },
+    tasks: {
+      'production-build': {
+        command: 'astro build',
+        cache: {
+          input: [{ auto: true }, '!dist/**', '!node_modules/**'],
+          output: ['dist/**'],
+        },
+      },
+      'test-suite': {
+        command: 'vp test',
+        cache: {
+          input: [{ auto: true }, '!dist/**', '!coverage/**'],
+          output: [],
+        },
+      },
+      verify: {
+        command: ['vp check', 'vp run check:astro', 'vp test'],
+        dependsOn: [],
+      },
+    },
+  },
+  test: {
+    environment: 'node',
+    include: ['tests/**/*.test.ts'],
+  },
   staged: {
-    '*': ['vp check --fix', 'vp run check:astro'],
+    '*': ['vp check --fix', 'vp run check:astro', 'vp test'],
     'content/**/*.md': 'vp exec textlint --fix',
   },
   fmt: {
