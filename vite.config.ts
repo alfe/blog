@@ -18,6 +18,10 @@ const ignored = [
 ];
 
 export default defineConfig({
+  staged: {
+    '*': 'vp check --fix',
+    'content/**/*.md': 'vp exec textlint --fix',
+  },
   fmt: {
     ignorePatterns: ignored,
     singleQuote: true,
