@@ -19,7 +19,7 @@ const ignored = [
 
 export default defineConfig({
   staged: {
-    '*': 'vp check --fix',
+    '*': ['vp check --fix', 'vp run check:astro'],
     'content/**/*.md': 'vp exec textlint --fix',
   },
   fmt: {

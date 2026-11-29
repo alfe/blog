@@ -11,7 +11,8 @@
     "build": "astro build",
     "start": "astro preview",
     "prepare": "vp config",
-    "check": "vp check",
+    "check": "vp check && vp run check:astro",
+    "check:astro": "astro check",
     "lint": "vp lint",
     "fmt": "vp fmt",
     "format": "vp fmt",
@@ -42,6 +43,7 @@
     "unified": "11.0.5"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@astrojs/react": "5.0.7",
     "@storybook/addon-docs": "10.4.6",
     "@storybook/addon-links": "10.4.6",
