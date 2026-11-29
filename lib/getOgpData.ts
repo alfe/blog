@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import openGraphScraper from 'open-graph-scraper';
 
 export type OgpData = {
@@ -75,7 +75,7 @@ const getOgpData = async (floatingUrls: string[]): Promise<OgpData[]> => {
           console.log('OgpData parse error:', error);
           appendCache(url, null);
         });
-    })
+    }),
   );
 
   return ogpDatas;

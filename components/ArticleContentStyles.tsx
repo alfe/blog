@@ -1,16 +1,15 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
-const ArticleContentStyles = (props: { children: ReactNode; }) => {
-  return (<>
-    <article className="post-body">
-      {props.children}
-    </article>
-    <style jsx>{`
+const ArticleContentStyles = (props: { children: ReactNode }) => {
+  return (
+    <>
+      <article className="post-body">{props.children}</article>
+      <style jsx>{`
         .post-body {
           font-size: 18px;
         }
       `}</style>
-    <style jsx global>{`
+      <style jsx global>{`
         .external-link-detail {
           display: flex;
           justify-content: center;
@@ -28,7 +27,7 @@ const ArticleContentStyles = (props: { children: ReactNode; }) => {
           flex-basis: 200px;
           height: 200px;
         }
-        .external-link-detail>a .external-link-detail-image {
+        .external-link-detail > a .external-link-detail-image {
           max-width: 200px;
           border: none;
           display: block;
@@ -43,7 +42,7 @@ const ArticleContentStyles = (props: { children: ReactNode; }) => {
         }
         .external-link-detail-meta {
           list-style: none;
-          font-size: .9rem;
+          font-size: 0.9rem;
           padding-inline-start: 1rem;
         }
         .external-link-detail .external-link-detail-info .asin-detail-buy {
@@ -54,7 +53,7 @@ const ArticleContentStyles = (props: { children: ReactNode; }) => {
           display: inline-block;
           font-size: 14px;
           font-weight: 700;
-          letter-spacing: .025em;
+          letter-spacing: 0.025em;
           line-height: 1.25;
           margin-top: 16px;
           overflow: hidden;
@@ -65,7 +64,7 @@ const ArticleContentStyles = (props: { children: ReactNode; }) => {
         }
 
         .picture-caption {
-          font-size: .8em;
+          font-size: 0.8em;
           text-align: center;
           color: #666;
         }
@@ -94,7 +93,7 @@ const ArticleContentStyles = (props: { children: ReactNode; }) => {
         pre {
           background: #333;
           padding: 1rem;
-          color: #FFF;
+          color: #fff;
           overflow-x: scroll;
         }
         code {
@@ -105,11 +104,12 @@ const ArticleContentStyles = (props: { children: ReactNode; }) => {
           background: transparent;
           padding: 0.25rem 0.5rem;
         }
-        a[href^="https://www.amazon.co.jp/"]:has(img){
+        a[href^='https://www.amazon.co.jp/']:has(img) {
           display: block;
           text-align: center;
         }
       `}</style>
-  </>);
+    </>
+  );
 };
 export default ArticleContentStyles;

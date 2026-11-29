@@ -1,7 +1,7 @@
-import fs from "fs"
+import fs from 'node:fs';
 import { chromium } from 'playwright-core';
 
-const filePath = "./public/amznUrls.txt";
+const filePath = './public/amznUrls.txt';
 
 export type AmznData = {
   title: string;
@@ -13,7 +13,7 @@ export type AmznData = {
 const loadCache = (): Map<string, AmznData> => {
   const map = new Map<string, AmznData>();
   if (!fs.existsSync(filePath)) return map;
-  const lines = fs.readFileSync(filePath, "utf8").split('\n');
+  const lines = fs.readFileSync(filePath, 'utf8').split('\n');
   for (const line of lines) {
     if (!line) continue;
     try {
@@ -72,7 +72,7 @@ const getAmazonLinkInfos = async (amznUrls: string[]): Promise<AmznData[]> => {
         return cache.get(url) ?? null;
       }
       return null;
-    })
+    }),
   );
 
   return results.filter((r): r is AmznData => r !== null);

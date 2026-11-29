@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import LinkCard from '../LinkCard';
 
 const meta = {
@@ -13,5 +13,5 @@ export const Default: StoryObj<typeof meta> = {
     href: 'https://example.com',
     children: 'https://example.com',
     ogpDatas: [],
-  }
+  },
 };

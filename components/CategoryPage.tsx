@@ -1,9 +1,7 @@
-import fs from "fs"
-import PostLinkItem from "components/PostLinkItem"
-import Layout from "components/Layout"
-import OgpHeader from "components/OgpHeader"
-import { readContentMetas } from "lib/content-loader"
-import { useMemo, useState } from "react"
+import PostLinkItem from 'components/PostLinkItem';
+import Layout from 'components/Layout';
+import OgpHeader from 'components/OgpHeader';
+import { useMemo, useState } from 'react';
 
 type Post = {
   title: string;
@@ -11,39 +9,39 @@ type Post = {
   slug: string;
   published: string;
   thumbnail?: string;
-}
+};
 type categoryProps = {
   posts: Post[];
   canonicalPath: string;
-}
+};
 
-const POSTS_PER_PAGE = 20
+const POSTS_PER_PAGE = 20;
 
 const Category = (props: categoryProps) => {
-  const { posts } = props
-  const [currentPage, setCurrentPage] = useState(1)
+  const { posts } = props;
+  const [currentPage, setCurrentPage] = useState(1);
 
   const displayedPosts = useMemo(() => {
-    const startIndex = (currentPage - 1) * POSTS_PER_PAGE
-    const endIndex = startIndex + POSTS_PER_PAGE
-    return posts.slice(startIndex, endIndex)
-  }, [currentPage, posts])
+    const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
+    const endIndex = startIndex + POSTS_PER_PAGE;
+    return posts.slice(startIndex, endIndex);
+  }, [currentPage, posts]);
 
-  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE)
+  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
 
   const handlePrevPage = () => {
     if (currentPage > 1) {
-      setCurrentPage(currentPage - 1)
-      window.scrollTo({ top: 0, behavior: 'auto' })
+      setCurrentPage(currentPage - 1);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
-  }
+  };
 
   const handleNextPage = () => {
     if (currentPage < totalPages) {
-      setCurrentPage(currentPage + 1)
-      window.scrollTo({ top: 0, behavior: 'auto' })
+      setCurrentPage(currentPage + 1);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
-  }
+  };
 
   return (
     <Layout title="" canonicalPath={props.canonicalPath}>
@@ -57,7 +55,7 @@ const Category = (props: categoryProps) => {
           published={post.published}
         />
       ))}
-      
+
       <div className="pagination">
         <button
           type="button"
@@ -66,15 +64,14 @@ const Category = (props: categoryProps) => {
           className="page-button"
           aria-label="前のページへ"
         >
-          <svg 
-            fill="none" 
-            stroke="currentColor" 
-            viewBox="0 -4 32 32"
-            width="24"
-            height="32"
-          >
+          <svg fill="none" stroke="currentColor" viewBox="0 -4 32 32" width="24" height="32">
             <title>前のページへ</title>
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M15 19l-7-7 7-7"
+            />
           </svg>
           前のページ
         </button>
@@ -93,13 +90,7 @@ const Category = (props: categoryProps) => {
           aria-label="次のページへ"
         >
           次のページ
-          <svg 
-            fill="none" 
-            stroke="currentColor" 
-            viewBox="0 -4 32 32"
-            width="24"
-            height="32"
-          >
+          <svg fill="none" stroke="currentColor" viewBox="0 -4 32 32" width="24" height="32">
             <title>次のページへ</title>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5l7 7-7 7" />
           </svg>
@@ -107,11 +98,11 @@ const Category = (props: categoryProps) => {
       </div>
 
       <style jsx global>{`
-        img[alt="thumb"] {
+        img[alt='thumb'] {
           object-fit: cover;
         }
       `}</style>
-      
+
       <style jsx>{`
         .pagination {
           display: flex;
@@ -121,8 +112,8 @@ const Category = (props: categoryProps) => {
           margin: 16px 0;
         }
         .page-button {
-          background: #3D501A;
-          color: #EEEEEE;
+          background: #3d501a;
+          color: #eeeeee;
           padding: 0 1rem;
           width: 10rem;
           height: 3rem;
@@ -141,30 +132,7 @@ const Category = (props: categoryProps) => {
         }
       `}</style>
     </Layout>
-  )
-}
-
-export default Category;
-
-export const getStaticProps = async ({ params }: { params: any }) => {
-  const posts = readContentMetas({ fs })
-  return {
-    props: {
-      canonicalPath: `/category/${params.category}`,
-      posts: posts.filter(
-        (post: any) => post.category?.find((category: string) => category === params.category)
-      ),
-    }
-  }
+  );
 };
 
-export const getStaticPaths = async () => {
-  const paths = [
-    { params: { category: '本' } },
-    { params: { category: 'プログラム' } },
-    { params: { category: 'LifeHack' } },
-    { params: { category: 'レビュー' } },
-    { params: { category: '雑記' } },
-  ];
-  return { paths: paths, fallback: false }
-}
+export default Category;

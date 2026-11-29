@@ -1,18 +1,11 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from './Link';
+import Image from './Image';
 
-const CATEGORY = [
-  '本',
-  'プログラム',
-  'LifeHack',
-  'レビュー',
-  '雑記',
-];
+const CATEGORY = ['本', 'プログラム', 'LifeHack', 'レビュー', '雑記'];
 // 2012年から今年までの年を配列にする
-const BY_YEAR = Array.from(
-  { length: new Date().getFullYear() - 2011 },
-  (_, i) => (new Date().getFullYear() - i).toString()
-)
+const BY_YEAR = Array.from({ length: new Date().getFullYear() - 2011 }, (_, i) =>
+  (new Date().getFullYear() - i).toString(),
+);
 
 const Footer = () => {
   return (
@@ -22,9 +15,7 @@ const Footer = () => {
         <ul>
           {CATEGORY.map((category) => (
             <li key={category}>
-              <Link href="/category/[category]" as={`/category/${category}`}>
-                {category}
-              </Link>
+              <Link href={`/category/${category}`}>{category}</Link>
             </li>
           ))}
         </ul>
@@ -34,9 +25,7 @@ const Footer = () => {
         <ul>
           {BY_YEAR.map((byYear) => (
             <li key={byYear}>
-              <Link href="/byYear/[byYear]" as={`/byYear/${byYear}`}>
-                {byYear}
-              </Link>
+              <Link href={`/byYear/${byYear}`}>{byYear}</Link>
             </li>
           ))}
         </ul>
@@ -77,7 +66,7 @@ const Footer = () => {
       </div>
       <style jsx global>{`
         footer {
-          background: linear-gradient(180deg, #3D501A 0%, #616850 100%);
+          background: linear-gradient(180deg, #3d501a 0%, #616850 100%);
           margin-top: 4em;
           padding-top: 1em;
           padding-bottom: 4em;
@@ -115,7 +104,7 @@ const Footer = () => {
           width: 80px;
           height: 80px;
         }
-        
+
         @media screen and (max-width: 767px) {
           footer {
             flex-direction: column-reverse;

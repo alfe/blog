@@ -1,5 +1,5 @@
-import Image from "next/image";
-import type { AmznData } from "lib/getAmazonLinkInfos";
+import Image from './Image';
+import type { AmznData } from 'lib/getAmazonLinkInfos';
 
 type AmznCardProps = {
   href: string | null;
@@ -13,7 +13,16 @@ const AmznCard = (props: AmznCardProps) => {
     <span>
       <a className="amzn-link" href={href} target="_blank" rel="noopener noreferrer">
         <span className="amzn-img">
-          {amzn.imgUrl && <Image alt="thumb" src={amzn.imgUrl} width={0} height={0} sizes="100vw" style={{ width: '100%', height: 'auto' }} />}
+          {amzn.imgUrl && (
+            <Image
+              alt="thumb"
+              src={amzn.imgUrl}
+              width={0}
+              height={0}
+              sizes="100vw"
+              style={{ width: '100%', height: 'auto' }}
+            />
+          )}
         </span>
         <span className="amzn-info">
           <cite>{amzn.title}</cite>
@@ -28,7 +37,7 @@ const AmznCard = (props: AmznCardProps) => {
           grid-template-columns: 1fr 2fr;
           grid-template-rows: 1fr 64px;
           overflow: hidden;
-          border: 1px solid #CCC;
+          border: 1px solid #ccc;
           border-radius: 8px;
           padding: 0.5rem;
           margin: auto;
@@ -81,4 +90,4 @@ const AmznCard = (props: AmznCardProps) => {
     </span>
   );
 };
-export default AmznCard
+export default AmznCard;

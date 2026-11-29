@@ -1,9 +1,9 @@
-import fs from 'fs';
+import fs from 'node:fs';
 import { Feed } from 'feed';
-import { readContentFiles } from "../lib/content-loader"
+import { readContentFiles } from '../lib/content-loader';
 
-export const generatedRssFeed = async () => {
-  const baseUrl = process.env.PRD_URL || '';
+export const createFeed = async () => {
+  const baseUrl = process.env.PRD_URL || 'https://blog.alfebelow.com';
   const date = new Date();
   // author の情報を書き換える
   const author = {
@@ -17,7 +17,7 @@ export const generatedRssFeed = async () => {
     id: `${baseUrl}/`,
     link: `${baseUrl}/`,
     language: 'ja',
-    image: `${baseUrl}/favicon.png`,  // image には OGP 画像でなくファビコンを指定
+    image: `${baseUrl}/favicon.png`, // image には OGP 画像でなくファビコンを指定
     copyright: `All rights reserved ${author.name}`,
     updated: date,
     feedLinks: {
@@ -28,8 +28,8 @@ export const generatedRssFeed = async () => {
     author: author,
   });
 
-  const MAX_COUNT = 10
-  const posts = await readContentFiles({ fs })
+  const MAX_COUNT = 10;
+  const posts = await readContentFiles({ fs });
   // feed で定義した情報から各記事での変更点を宣言
   posts.slice(0, MAX_COUNT).forEach((post) => {
     // post のプロパティ情報は使用しているオブジェクトの形式に合わせる
@@ -37,17 +37,10 @@ export const generatedRssFeed = async () => {
     feed.addItem({
       id: encodeURI(url),
       title: post.title,
-      description: (post.description || ''),
+      description: post.description || '',
       link: encodeURI(url),
       date: new Date(post.published),
     });
   });
-
-  // フィード情報を public/rss 配下にディレクトリを作って保存
-  fs.writeFileSync('./public/feed.xml', feed.rss2());
-  fs.writeFileSync('./public/atom.xml', feed.atom1());
-  fs.writeFileSync('./public/feed.json', feed.json1());
-  return feed.rss2();
-}
-
-export default generatedRssFeed;
+  return feed;
+};

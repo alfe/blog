@@ -1,27 +1,13 @@
 {
   "compilerOptions": {
-    "baseUrl": "./",
     "paths": {
-      "lib/*": [
-        "lib/*"
-      ],
-      "components/*": [
-        "components/*"
-      ],
-      "pages/*": [
-        "pages/*"
-      ],
-      "styles/*": [
-        "styles/*"
-      ]
+      "lib/*": ["./lib/*"],
+      "components/*": ["./components/*"],
+      "styles/*": ["./styles/*"]
     },
     "target": "esnext",
     "module": "es2020",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -36,7 +22,6 @@
     "jsx": "react-jsx"
   },
   "include": [
-    "next-env.d.ts",
     "types/**/*.d.ts",
     "**/*.ts",
     "**/*.tsx",
@@ -44,6 +29,12 @@
   ],
   "exclude": [
     "node_modules",
-    "public"
+    "public",
+    "dist",
+    "out",
+    "build",
+    ".next",
+    ".netlify",
+    "storybook-static"
   ]
 }

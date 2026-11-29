@@ -1,0 +1,69 @@
+---
+import fs from 'node:fs';
+import Document from '../../Document.astro';
+import Entry from 'components/Entry';
+import { renderComponent } from '../../renderComponent';
+import { readContentFiles } from 'lib/content-loader';
+import getFloatingUrls from 'lib/getFloatingUrls';
+import getOgpData from 'lib/getOgpData';
+import getAmazonLinkInfos from 'lib/getAmazonLinkInfos';
+
+/** 記事順を示す index を props として渡す (URL のエンコーディングに左右されない) */
+export async function getStaticPaths() {
+  const posts = await readContentFiles({ fs });
+  return posts.map((post, postIndex) => ({
+    params: {
+      slug: `${post.dirname}${post.slug}`.replace(/^\/+/, ''),
+    },
+    props: { postIndex },
+  }));
+}
+
+const decode = (value: string) => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+};
+
+const posts = await readContentFiles({ fs });
+const key = (post: any) => decode(`${post.dirname === '/' ? '' : post.dirname}${post.slug}`);
+let postIndex = Number(Astro.props.postIndex);
+if (!Number.isInteger(postIndex)) {
+  // dev サーバーでは getStaticPaths の props を受け取らないため URL から引く
+  const target = decode(`/${String(Astro.params.slug ?? '')}`);
+  postIndex = posts.findIndex((post) => key(post) === target);
+}
+
+const post = posts[postIndex];
+const floatingUrls = getFloatingUrls(post.content ?? '');
+const amznUrls = floatingUrls.filter((url) => url.includes('amazon.co.jp'));
+const ogpUrls = floatingUrls.filter((url) => !url.includes('amazon.co.jp'));
+const [ogpDatas, amznData] = await Promise.all([
+  getOgpData(ogpUrls),
+  getAmazonLinkInfos(amznUrls),
+]);
+
+const neighbor = (index: number) =>
+  index >= 0 && index < posts.length ? posts[index] : null;
+const props = {
+  title: post.title,
+  slug: post.slug,
+  dirname: post.dirname,
+  description: post.description,
+  thumbnail: post.thumbnail,
+  published: post.published,
+  category: post.category,
+  content: post.content,
+  prevPage: neighbor(postIndex - 1),
+  nextPage: neighbor(postIndex + 1),
+  ogpDatas,
+  amznData,
+};
+const { body, head } = renderComponent(Entry, props);
+---
+
+<Document head={head}>
+  <Fragment set:html={body} />
+</Document>

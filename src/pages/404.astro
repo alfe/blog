@@ -1,0 +1,15 @@
+---
+import Document from '../Document.astro'
+---
+<Document head="<title>404: This page could not be found</title>">
+  <main><div><h1>404</h1><section><h2 set:html={'This page could not be found<!-- -->.'} /></section></div></main>
+</Document>
+<style is:global>
+  body { margin:0; color:#000; background:#fff }
+  main { font-family:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"; height:100vh; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center }
+  main > div {line-height:48px}
+  h1 { display:inline-block; margin:0 20px 0 0; padding-right:23px; font-size:24px; font-weight:500; vertical-align:top; border-right:1px solid rgba(0,0,0,.3) }
+  section {display:inline-block}
+  h2 {font-size:14px; font-weight:400; line-height:28px}
+  @media(prefers-color-scheme:dark){body{color:#fff;background:#000}h1{border-color:rgba(255,255,255,.3)}}
+</style>
