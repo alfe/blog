@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
-import Head from "./Head"
-import Link from "./Link"
-import Footer from "./Footer";
-import { getAbsoluteUrl, SITE_TITLE } from "../lib/site";
+import type { ReactNode } from 'react';
+import Head from './Head';
+import Link from './Link';
+import Footer from './Footer';
+import { getAbsoluteUrl, SITE_TITLE } from '../lib/site';
 
-const Layout = (props: { title?: string; canonicalPath: string; children: ReactNode; }) => {
-  const { title, canonicalPath, children } = props
+const Layout = (props: { title?: string; canonicalPath: string; children: ReactNode }) => {
+  const { title, canonicalPath, children } = props;
 
   return (
     <div>
@@ -24,9 +24,7 @@ const Layout = (props: { title?: string; canonicalPath: string; children: ReactN
 
       <main>
         {title ? <h2 className="page-title">{title}</h2> : ``}
-        <div className="page-main">
-          {children}
-        </div>
+        <div className="page-main">{children}</div>
       </main>
 
       <Footer />
@@ -54,7 +52,9 @@ const Layout = (props: { title?: string; canonicalPath: string; children: ReactN
         .site-title {
           font-size: 3rem;
           color: #3d501a;
-          text-shadow: 2px 2px 8px #a1ab8f, 0px -2px 1px #fff;
+          text-shadow:
+            2px 2px 8px #a1ab8f,
+            0px -2px 1px #fff;
           letter-spacing: -4px;
         }
         .site-title a {
@@ -71,7 +71,8 @@ const Layout = (props: { title?: string; canonicalPath: string; children: ReactN
         body {
           padding: 0;
           margin: 0;
-          font-family: "Noto Sans Japanese", 'Noto Sans JP', -apple-system, "メイリオ", Meiryo, sans-serif;
+          font-family:
+            'Noto Sans Japanese', 'Noto Sans JP', -apple-system, 'メイリオ', Meiryo, sans-serif;
           color: #222;
         }
 
@@ -80,9 +81,15 @@ const Layout = (props: { title?: string; canonicalPath: string; children: ReactN
           max-width: 100%;
         }
 
-        h1, h2, h3, h4, h5, h6 {
-          font-family: Montserrat, -apple-system, "Segoe UI", "Helvetica Neue",
-            "Hiragino Kaku Gothic ProN", メイリオ, meiryo, sans-serif;
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+          font-family:
+            Montserrat, -apple-system, 'Segoe UI', 'Helvetica Neue', 'Hiragino Kaku Gothic ProN',
+            メイリオ, meiryo, sans-serif;
         }
 
         * {
@@ -91,5 +98,5 @@ const Layout = (props: { title?: string; canonicalPath: string; children: ReactN
       `}</style>
     </div>
   );
-}
-export default Layout
+};
+export default Layout;

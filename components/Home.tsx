@@ -1,7 +1,7 @@
-import Link from "./Link"
-import Layout from "components/Layout"
-import OgpHeader from "components/OgpHeader"
-import PostLinkItem from "components/PostLinkItem"
+import Link from './Link';
+import Layout from 'components/Layout';
+import OgpHeader from 'components/OgpHeader';
+import PostLinkItem from 'components/PostLinkItem';
 
 type HomeProps = {
   posts: {
@@ -12,9 +12,9 @@ type HomeProps = {
     thumbnail?: string;
   }[];
   hasArchive: boolean;
-}
+};
 const Home = (props: HomeProps) => {
-  const { posts, hasArchive } = props
+  const { posts, hasArchive } = props;
 
   return (
     <Layout title="" canonicalPath="/">
@@ -33,7 +33,9 @@ const Home = (props: HomeProps) => {
         <div className="home-archive">
           <Link href="/archive/2">さらに昔の記事</Link>
         </div>
-      ) : ``}
+      ) : (
+        ``
+      )}
 
       <style jsx>{`
         .home-archive {
@@ -45,5 +47,5 @@ const Home = (props: HomeProps) => {
       `}</style>
     </Layout>
   );
-}
+};
 export default Home;

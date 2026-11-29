@@ -45,9 +45,7 @@ try {
           locale,
           reducedMotion: 'reduce',
         });
-        page.on('pageerror', (error) =>
-          failures.push([root, file, error.message]),
-        );
+        page.on('pageerror', (error) => failures.push([root, file, error.message]));
         await page.route('**/*', async (route) => {
           const url = new URL(route.request().url());
           if (url.hostname !== 'blog.test') {
@@ -58,12 +56,10 @@ try {
               });
             return route.abort();
           }
-          const pathname =
-            decodeURIComponent(url.pathname).slice(1) || 'index.html';
+          const pathname = decodeURIComponent(url.pathname).slice(1) || 'index.html';
           const path = resolve(
             root,
-            route.request().resourceType() === 'document' &&
-              !pathname.endsWith('.html')
+            route.request().resourceType() === 'document' && !pathname.endsWith('.html')
               ? `${pathname}.html`
               : pathname,
           );
@@ -102,10 +98,7 @@ try {
             await Promise.all(
               document
                 .getAnimations()
-                .filter(
-                  (animation) =>
-                    animation.effect?.getTiming().iterations !== Infinity,
-                )
+                .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
                 .map((animation) => animation.finished.catch(() => {})),
             );
             await Promise.all(
@@ -118,9 +111,7 @@ try {
                 .map((img) => img.decode().catch(() => {})),
             );
             await document.fonts.ready;
-            await new Promise((done) =>
-              requestAnimationFrame(() => requestAnimationFrame(done)),
-            );
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
           });
           geometry.push(
             await page
@@ -131,22 +122,14 @@ try {
               )
               .evaluateAll((nodes) =>
                 nodes.map((node) => {
-                  const {
-                    x,
-                    y,
-                    width: elementWidth,
-                    height,
-                  } = node.getBoundingClientRect();
+                  const { x, y, width: elementWidth, height } = node.getBoundingClientRect();
                   return [node.tagName, x, y + scrollY, elementWidth, height];
                 }),
               ),
           );
           captures.push(
             await page.screenshot({
-              path: join(
-                output,
-                `${width}-${i}-${label}-${j}.png`,
-              ),
+              path: join(output, `${width}-${i}-${label}-${j}.png`),
               animations: 'disabled',
             }),
           );
@@ -167,8 +150,7 @@ try {
         if (file.startsWith('category/')) {
           await page.getByRole('button', { name: '次のページへ' }).click();
           await page.waitForFunction(
-            (first) =>
-              document.querySelector('.post-teaser h2').textContent !== first,
+            (first) => document.querySelector('.post-teaser h2').textContent !== first,
             pages[0][0],
           );
           pages.push(await titles());
@@ -185,8 +167,7 @@ try {
         const a = PNG.sync.read(buffer).data,
           b = PNG.sync.read(results[1].captures[k]).data;
         let diff = 0;
-        for (let n = 0; n < a.length; n += 4)
-          if (a.readUInt32BE(n) !== b.readUInt32BE(n)) diff++;
+        for (let n = 0; n < a.length; n += 4) if (a.readUInt32BE(n) !== b.readUInt32BE(n)) diff++;
         return diff;
       });
       console.log(width, file, counts);
@@ -196,8 +177,5 @@ try {
 } finally {
   await browser.close();
 }
-await writeFile(
-  join(output, 'differences.json'),
-  JSON.stringify(failures, null, 2),
-);
+await writeFile(join(output, 'differences.json'), JSON.stringify(failures, null, 2));
 if (failures.length) process.exitCode = 1;

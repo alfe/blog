@@ -33,9 +33,7 @@ function snapshot(source) {
   const result = { text: [], links: [], images: [], meta: [], schema: [] };
   function walk(node, inHead = false) {
     const name = node.tagName,
-      attrs = Object.fromEntries(
-        (node.attrs ?? []).map((a) => [a.name, a.value]),
-      );
+      attrs = Object.fromEntries((node.attrs ?? []).map((a) => [a.name, a.value]));
     if (name === 'head') inHead = true;
     if (name === 'style' || name === 'noscript') return;
     if (name === 'script') {
@@ -49,8 +47,7 @@ function snapshot(source) {
       result.meta.push([attrs.rel, attrs.href]);
     if (name === 'title') result.meta.push(['title', node.childNodes[0].value]);
     if (name === 'a') result.links.push([attrs.href, attrs.rel, attrs.target]);
-    if (name === 'img')
-      result.images.push([attrs.src, attrs.alt, attrs.width, attrs.height]);
+    if (name === 'img') result.images.push([attrs.src, attrs.alt, attrs.width, attrs.height]);
     if (!inHead && node.nodeName === '#text') result.text.push(node.value);
     for (const child of node.childNodes ?? []) walk(child, inHead);
   }
@@ -65,35 +62,24 @@ for (const file of await readdir('public', {
 })) {
   if (
     !file.isFile() ||
-    [
-      'feed.xml',
-      'atom.xml',
-      'feed.json',
-      'robots.txt',
-      'sitemap.xml',
-      'sitemap-0.xml',
-    ].includes(file.name)
+    ['feed.xml', 'atom.xml', 'feed.json', 'robots.txt', 'sitemap.xml', 'sitemap-0.xml'].includes(
+      file.name,
+    )
   )
     continue;
   const relative = join(file.parentPath, file.name).slice('public'.length + 1);
-  const [a, b] = await Promise.all(
-    roots.map((root) => readFile(join(root, relative))),
-  );
+  const [a, b] = await Promise.all(roots.map((root) => readFile(join(root, relative))));
   assert.ok(a.equals(b), relative);
 }
 const mismatches = new Map();
 for (const path of baseline) {
-  const [a, b] = await Promise.all(
-    roots.map((root) => read(root, path).then(snapshot)),
-  );
+  const [a, b] = await Promise.all(roots.map((root) => read(root, path).then(snapshot)));
   for (const key of Object.keys(a)) {
     if (JSON.stringify(a[key]) === JSON.stringify(b[key])) continue;
     if (!mismatches.has(key)) mismatches.set(key, []);
     mismatches.get(key).push(path);
     if (mismatches.get(key).length === 1 && Array.isArray(a[key])) {
-      const i = a[key].findIndex(
-        (x, index) => JSON.stringify(x) !== JSON.stringify(b[key][index]),
-      );
+      const i = a[key].findIndex((x, index) => JSON.stringify(x) !== JSON.stringify(b[key][index]));
       console.log(key, path, i, a[key][i], b[key][i]);
     }
   }
@@ -109,11 +95,11 @@ for (const file of [
 ]) {
   const normalize = (text) => {
     if (file.startsWith('sitemap'))
-      return [...text.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).toSorted();
+      return [...text.matchAll(/<loc>(.*?)<\/loc>/g)]
+        .map((m) => m[1])
+        .toSorted((a, b) => a.localeCompare(b));
     if (file === 'robots.txt')
-      return text
-        .split(/\r?\n/)
-        .filter((line) => line && !line.startsWith('#'));
+      return text.split(/\r?\n/).filter((line) => line && !line.startsWith('#'));
     return text.replace(/<(lastBuildDate|updated)>[^<]*<\/\1>/, '').trim();
   };
   const [a, b] = await Promise.all(
@@ -129,7 +115,6 @@ for (const file of [
   );
   assert.deepEqual(b, a, file);
 }
-for (const [key, paths] of mismatches)
-  console.log(key, paths.length, paths.slice(0, 3));
+for (const [key, paths] of mismatches) console.log(key, paths.length, paths.slice(0, 3));
 console.log(baseline.length, 'HTML pages compared');
 if (mismatches.size) process.exitCode = 1;

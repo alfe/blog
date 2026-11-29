@@ -12,6 +12,6 @@ export const Default: StoryObj<typeof meta> = {
   args: {
     to: 'https://example.com',
     title: 'Example Post',
-    published: "2022-01-01T00:00:00.000Z",
-  }
+    published: '2022-01-01T00:00:00.000Z',
+  },
 };

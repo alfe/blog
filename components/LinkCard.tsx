@@ -1,7 +1,7 @@
-import type { OgpData } from "lib/getOgpData";
-import type { AmznData } from "lib/getAmazonLinkInfos";
-import OgpCard from "./OgpCard";
-import AmznCard from "./AmznCard";
+import type { OgpData } from 'lib/getOgpData';
+import type { AmznData } from 'lib/getAmazonLinkInfos';
+import OgpCard from './OgpCard';
+import AmznCard from './AmznCard';
 
 type LinkCardProps = {
   href: string | null;
@@ -14,18 +14,14 @@ const LinkCard = (props: LinkCardProps) => {
   const children = props.children ?? undefined;
   // 独立行のURL
   if (props.href === props.children) {
-    const ogp = (props.ogpDatas ?? []).find((ogpData) => props.href === ogpData.requestUrl)
+    const ogp = (props.ogpDatas ?? []).find((ogpData) => props.href === ogpData.requestUrl);
     if (ogp) {
-      return (
-        <OgpCard href={href} ogp={ogp} />
-      );
+      return <OgpCard href={href} ogp={ogp} />;
     }
 
-    const amzn = (props.amznData || []).find((amznData) => props.href === amznData.url)
+    const amzn = (props.amznData || []).find((amznData) => props.href === amznData.url);
     if (amzn) {
-      return (
-        <AmznCard href={href} amzn={amzn} />
-      );
+      return <AmznCard href={href} amzn={amzn} />;
     }
 
     return (
@@ -51,4 +47,4 @@ const LinkCard = (props: LinkCardProps) => {
     </a>
   );
 };
-export default LinkCard
+export default LinkCard;

@@ -1,5 +1,5 @@
-import Head from "./Head"
-import { getAbsoluteUrl, SITE_TITLE } from "../lib/site"
+import Head from './Head';
+import { getAbsoluteUrl, SITE_TITLE } from '../lib/site';
 
 type OgpProps = {
   path: string;
@@ -7,20 +7,20 @@ type OgpProps = {
   description: string;
   published: string;
   thumbnail?: string;
-}
+};
 
 const Ogp = (props: OgpProps) => {
-  const url = getAbsoluteUrl(props.path)
-  const imageUrl = props.thumbnail ? getAbsoluteUrl(props.thumbnail) : undefined
+  const url = getAbsoluteUrl(props.path);
+  const imageUrl = props.thumbnail ? getAbsoluteUrl(props.thumbnail) : undefined;
   const structuredData = {
-    "@context": "https://schema.org/",
-    "@type": "BlogPosting",
+    '@context': 'https://schema.org/',
+    '@type': 'BlogPosting',
     headline: props.title,
     datePublished: props.published,
     url,
     ...(imageUrl ? { image: imageUrl } : {}),
-  }
-  const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c")
+  };
+  const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 
   return (
     <Head>
@@ -36,7 +36,7 @@ const Ogp = (props: OgpProps) => {
       {imageUrl && <meta property="og:image" content={imageUrl} />}
       {imageUrl && <meta property="og:image:alt" content={`${props.title}のサムネイル`} />}
       <meta property="og:locale" content="ja_JP" />
-      <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+      <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
       <meta name="twitter:site" content="@alfe_below" />
       <meta name="twitter:creator" content="@alfe_below" />
       <meta name="twitter:title" content={props.title} />
@@ -44,7 +44,7 @@ const Ogp = (props: OgpProps) => {
       {imageUrl && <meta name="twitter:image" content={imageUrl} />}
       <script type="application/ld+json">{structuredDataJson}</script>
     </Head>
-  )
-}
+  );
+};
 
-export default Ogp
+export default Ogp;

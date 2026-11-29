@@ -75,7 +75,7 @@ const getOgpData = async (floatingUrls: string[]): Promise<OgpData[]> => {
           console.log('OgpData parse error:', error);
           appendCache(url, null);
         });
-    })
+    }),
   );
 
   return ogpDatas;

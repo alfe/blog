@@ -1,21 +1,18 @@
 {
   "name": "blog",
   "version": "1.0.0",
-  "description": "blog by alfe",
   "private": true,
-  "author": "alfe (https://github.com/alfe/)",
+  "description": "blog by alfe",
   "homepage": "https://blog.alfebelow.com/",
   "license": "UNLICENSED",
+  "author": "alfe (https://github.com/alfe/)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "start": "astro preview",
     "deploy": "netlify deploy --prod --skip-functions-cache",
     "postdeploy": "node -e \"require('fs').rmSync('deno.lock', { force: true })\"",
-    "lint": "yarn lint:biome && yarn lint:oxlint && yarn lint:eslint",
-    "lint:biome": "biome lint .",
-    "lint:oxlint": "oxlint --import-plugin --react-plugin --jsx-a11y-plugin --deny correctness --deny suspicious --deny perf --allow style --allow react-in-jsx-scope --ignore-pattern \".netlify/**\" --ignore-pattern \".astro/**\" --ignore-pattern \".next/**\" --ignore-pattern \".yarn/**\" --ignore-pattern \"dist/**\" --ignore-pattern \"out/**\" --ignore-pattern \"build/**\" --ignore-pattern \"storybook-static/**\" --ignore-pattern \"public/**\" --ignore-pattern \"__snapshots__/**\" --ignore-pattern \"**/*.stories.*\" --ignore-pattern \"components/**/__stories__/**\" .",
-    "lint:eslint": "eslint \"**/*.stories.{js,jsx,ts,tsx}\" \"components/**/__stories__/**/*.{js,jsx,ts,tsx}\" --no-error-on-unmatched-pattern",
+    "test": "vp test --passWithNoTests",
     "textlint": "npx textlint --fix ./content/posts/2023/**/*.md",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -41,7 +38,6 @@
   },
   "devDependencies": {
     "@astrojs/react": "5.0.7",
-    "@biomejs/biome": "^2.5.1",
     "@storybook/addon-docs": "10.4.6",
     "@storybook/addon-links": "10.4.6",
     "@storybook/addon-onboarding": "10.4.6",
@@ -53,12 +49,8 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "19.2.7",
     "@types/request": "^2.48.13",
-    "@typescript-eslint/parser": "^8.56.0",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "astro": "6.4.8",
-    "eslint": "^9.37.0",
-    "eslint-plugin-storybook": "10.4.6",
-    "oxlint": "^1.72.0",
     "parse5": "7.1.2",
     "playwright": "^1.61.1",
     "playwright-core": "1.61.1",
@@ -78,10 +70,13 @@
     "textlint-rule-preset-ja-technical-writing": "^12.0.2",
     "textlint-rule-preset-japanese": "^10.0.4",
     "typescript": "^6.0.3",
-    "vite": "^7.3.8"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "^1.8.0"
   },
-  "packageManager": "yarn@4.14.1",
   "resolutions": {
-    "unified": "11.0.5"
-  }
+    "unified": "11.0.5",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.1"
+  },
+  "packageManager": "yarn@4.14.1"
 }

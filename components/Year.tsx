@@ -1,6 +1,6 @@
-import PostLinkItem from "components/PostLinkItem"
-import Layout from "components/Layout"
-import OgpHeader from "components/OgpHeader"
+import PostLinkItem from 'components/PostLinkItem';
+import Layout from 'components/Layout';
+import OgpHeader from 'components/OgpHeader';
 
 type categoryProps = {
   canonicalPath: string;
@@ -11,9 +11,9 @@ type categoryProps = {
     published: string;
     thumbnail?: string;
   }[];
-}
+};
 const Year = (props: categoryProps) => {
-  const { posts } = props
+  const { posts } = props;
   return (
     <Layout title="" canonicalPath={props.canonicalPath}>
       <OgpHeader path={props.canonicalPath} />
@@ -27,11 +27,11 @@ const Year = (props: categoryProps) => {
         />
       ))}
       <style jsx global>{`
-        img[alt="thumb"] {
+        img[alt='thumb'] {
           object-fit: cover;
         }
       `}</style>
     </Layout>
-  )
-}
+  );
+};
 export default Year;

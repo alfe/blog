@@ -4,13 +4,7 @@ type Props = ImgHTMLAttributes<HTMLImageElement> & {
   placeholder?: string;
   blurDataURL?: string;
 };
-export default function Image({
-  placeholder,
-  blurDataURL,
-  style,
-  alt,
-  ...attributes
-}: Props) {
+export default function Image({ placeholder, blurDataURL, style, alt, ...attributes }: Props) {
   const preview =
     placeholder === 'blur' && blurDataURL
       ? {

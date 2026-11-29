@@ -13,5 +13,5 @@ export const Default: StoryObj<typeof meta> = {
     href: 'https://example.com',
     children: 'https://example.com',
     ogpDatas: [],
-  }
+  },
 };

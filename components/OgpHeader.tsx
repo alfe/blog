@@ -1,8 +1,8 @@
-import Head from "./Head"
-import { getAbsoluteUrl, SITE_DESCRIPTION, SITE_TITLE } from "../lib/site"
+import Head from './Head';
+import { getAbsoluteUrl, SITE_DESCRIPTION, SITE_TITLE } from '../lib/site';
 
 const Ogp = (props: { path: string }) => {
-  const url = getAbsoluteUrl(props.path)
+  const url = getAbsoluteUrl(props.path);
 
   return (
     <Head>
@@ -13,11 +13,11 @@ const Ogp = (props: { path: string }) => {
       <meta property="og:description" content={SITE_DESCRIPTION} />
       <meta property="og:site_name" content={SITE_TITLE} />
       <meta property="og:locale" content="ja_JP" />
-      <meta property="og:image" content={getAbsoluteUrl("/img/ogp-home.png")} />
+      <meta property="og:image" content={getAbsoluteUrl('/img/ogp-home.png')} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:site" content="@alfe_below" />
     </Head>
-  )
-}
+  );
+};
 
-export default Ogp
+export default Ogp;

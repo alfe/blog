@@ -1,16 +1,18 @@
-import Link from "./Link";
+import Link from './Link';
 
 const Category = (props: { category: string[] }) => {
   return (
     <div>
-      {(props.category || []).map(category => (
-        <Link 
-          key={category} 
+      {(props.category || []).map((category) => (
+        <Link
+          key={category}
           href={`/category/${category}`}
           tabIndex={0}
           aria-label={`${category}カテゴリーの記事一覧`}
         >
-          <span key={category} className="category">{category}</span>
+          <span key={category} className="category">
+            {category}
+          </span>
         </Link>
       ))}
       <style jsx>{`
@@ -18,8 +20,8 @@ const Category = (props: { category: string[] }) => {
           padding: 0 0.5rem;
           background: midnightblue;
           border-radius: 3px;
-          color: #EEE;
-          font-size: .9rem;
+          color: #eee;
+          font-size: 0.9rem;
           text-decoration: none;
           display: inline-block;
           margin: 0 0.25rem;
@@ -33,7 +35,7 @@ const Category = (props: { category: string[] }) => {
         }
       `}</style>
     </div>
-  )
-}
+  );
+};
 
 export default Category;

@@ -1,13 +1,13 @@
-import type { ReactNode } from "react"
+import type { ReactNode } from 'react';
 
-import Layout from "components/Layout"
-import Ogp from "components/Ogp"
-import PostFooter from "components/PostFooter"
-import ArticleHeadInfos from "components/ArticleHeadInfos"
-import ArticleContentStyles from "components/ArticleContentStyles"
-import { replaceComponentInHtml } from "lib/content-loader"
-import type { OgpData } from "lib/getOgpData"
-import type { AmznData } from "lib/getAmazonLinkInfos"
+import Layout from 'components/Layout';
+import Ogp from 'components/Ogp';
+import PostFooter from 'components/PostFooter';
+import ArticleHeadInfos from 'components/ArticleHeadInfos';
+import ArticleContentStyles from 'components/ArticleContentStyles';
+import { replaceComponentInHtml } from 'lib/content-loader';
+import type { OgpData } from 'lib/getOgpData';
+import type { AmznData } from 'lib/getAmazonLinkInfos';
 
 type PostProps = {
   title: string;
@@ -30,9 +30,9 @@ type PostProps = {
   };
   ogpDatas?: OgpData[];
   amznData?: AmznData[];
-}
+};
 const Entry = (params: PostProps) => {
-  const entryPath = `/entry${params.dirname === '//' ? '/' : params.dirname}${params.slug}`
+  const entryPath = `/entry${params.dirname === '//' ? '/' : params.dirname}${params.slug}`;
 
   return (
     <Layout title={params.title} canonicalPath={entryPath}>
@@ -41,18 +41,19 @@ const Entry = (params: PostProps) => {
         title={params.title}
         description={params.description}
         published={params.published}
-        thumbnail={params.thumbnail} />
+        thumbnail={params.thumbnail}
+      />
 
-      <ArticleHeadInfos
-        published={params.published}
-        category={params.category} />
+      <ArticleHeadInfos published={params.published} category={params.category} />
       <ArticleContentStyles>
-        {replaceComponentInHtml({
-          a: { ogpDatas: params.ogpDatas, amznData: params.amznData }
-        }).processSync(params.content).result as ReactNode}
+        {
+          replaceComponentInHtml({
+            a: { ogpDatas: params.ogpDatas, amznData: params.amznData },
+          }).processSync(params.content).result as ReactNode
+        }
       </ArticleContentStyles>
       <PostFooter prevPage={params.prevPage} nextPage={params.nextPage} />
-</Layout>
-  )
-}
+    </Layout>
+  );
+};
 export default Entry;

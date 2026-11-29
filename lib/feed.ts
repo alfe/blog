@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { Feed } from 'feed';
-import { readContentFiles } from "../lib/content-loader"
+import { readContentFiles } from '../lib/content-loader';
 
 export const createFeed = async () => {
   const baseUrl = process.env.PRD_URL || 'https://blog.alfebelow.com';
@@ -17,7 +17,7 @@ export const createFeed = async () => {
     id: `${baseUrl}/`,
     link: `${baseUrl}/`,
     language: 'ja',
-    image: `${baseUrl}/favicon.png`,  // image には OGP 画像でなくファビコンを指定
+    image: `${baseUrl}/favicon.png`, // image には OGP 画像でなくファビコンを指定
     copyright: `All rights reserved ${author.name}`,
     updated: date,
     feedLinks: {
@@ -28,8 +28,8 @@ export const createFeed = async () => {
     author: author,
   });
 
-  const MAX_COUNT = 10
-  const posts = await readContentFiles({ fs })
+  const MAX_COUNT = 10;
+  const posts = await readContentFiles({ fs });
   // feed で定義した情報から各記事での変更点を宣言
   posts.slice(0, MAX_COUNT).forEach((post) => {
     // post のプロパティ情報は使用しているオブジェクトの形式に合わせる
@@ -37,10 +37,10 @@ export const createFeed = async () => {
     feed.addItem({
       id: encodeURI(url),
       title: post.title,
-      description: (post.description || ''),
+      description: post.description || '',
       link: encodeURI(url),
       date: new Date(post.published),
     });
   });
   return feed;
-}
+};

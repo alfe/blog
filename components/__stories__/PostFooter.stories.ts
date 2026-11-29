@@ -13,14 +13,14 @@ export const Default: StoryObj<typeof meta> = {
     nextPage: {
       title: 'Next Page',
       slug: '/next-page',
-      dirname: '/dirname'
+      dirname: '/dirname',
     },
     prevPage: {
       title: 'Previous Page',
       slug: '/previous-page',
-      dirname: '/dirname'
-    }
-  }
+      dirname: '/dirname',
+    },
+  },
 };
 
 export const NextPage: StoryObj<typeof meta> = {
@@ -28,9 +28,9 @@ export const NextPage: StoryObj<typeof meta> = {
     nextPage: {
       title: 'Next Page',
       slug: '/next-page',
-      dirname: '/dirname'
-    }
-  }
+      dirname: '/dirname',
+    },
+  },
 };
 
 export const PrevPage: StoryObj<typeof meta> = {
@@ -38,7 +38,7 @@ export const PrevPage: StoryObj<typeof meta> = {
     prevPage: {
       title: 'Previous Page',
       slug: '/previous-page',
-      dirname: '/dirname'
-    }
-  }
+      dirname: '/dirname',
+    },
+  },
 };

@@ -13,8 +13,8 @@ export const Default: StoryObj<typeof meta> = {
     total: 100,
     page: 1,
     perPage: 10,
-    pageUrl: page => `https://example.com/page/${page}`,
-  }
+    pageUrl: (page) => `https://example.com/page/${page}`,
+  },
 };
 
 export const Page2nd: StoryObj<typeof meta> = {
@@ -22,8 +22,8 @@ export const Page2nd: StoryObj<typeof meta> = {
     total: 100,
     page: 2,
     perPage: 10,
-    pageUrl: page => `https://example.com/page/${page}`,
-  }
+    pageUrl: (page) => `https://example.com/page/${page}`,
+  },
 };
 
 export const Page3rd: StoryObj<typeof meta> = {
@@ -31,6 +31,6 @@ export const Page3rd: StoryObj<typeof meta> = {
     total: 100,
     page: 3,
     perPage: 10,
-    pageUrl: page => `https://example.com/page/${page}`,
-  }
+    pageUrl: (page) => `https://example.com/page/${page}`,
+  },
 };
