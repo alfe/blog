@@ -11,10 +11,11 @@
       "!storybook-static",
       "!public",
       "!__snapshots__",
-      "!next-env.d.ts",
       "!**/*.stories.*",
-      "!components/**/__stories__/**",
-      "!pages/_document.js"
+      "!components/__stories__",
+      "!.astro",
+      "!dist",
+      "!**/*.astro"
     ]
   },
   "formatter": {

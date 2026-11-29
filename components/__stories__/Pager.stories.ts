@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import Pager from '../Pager';
 
 const meta = {
@@ -13,8 +13,7 @@ export const Default: StoryObj<typeof meta> = {
     total: 100,
     page: 1,
     perPage: 10,
-    href: 'https://example.com',
-    asCallback: page => `https://example.com/page/${page}`,
+    pageUrl: page => `https://example.com/page/${page}`,
   }
 };
 
@@ -23,8 +22,7 @@ export const Page2nd: StoryObj<typeof meta> = {
     total: 100,
     page: 2,
     perPage: 10,
-    href: 'https://example.com',
-    asCallback: page => `https://example.com/page/${page}`,
+    pageUrl: page => `https://example.com/page/${page}`,
   }
 };
 
@@ -33,7 +31,6 @@ export const Page3rd: StoryObj<typeof meta> = {
     total: 100,
     page: 3,
     perPage: 10,
-    href: 'https://example.com',
-    asCallback: page => `https://example.com/page/${page}`,
+    pageUrl: page => `https://example.com/page/${page}`,
   }
 };

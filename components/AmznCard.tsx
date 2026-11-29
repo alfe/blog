@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "./Image";
 import type { AmznData } from "lib/getAmazonLinkInfos";
 
 type AmznCardProps = {

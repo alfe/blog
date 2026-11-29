@@ -1,9 +1,9 @@
-import fs from 'fs';
+import fs from 'node:fs';
 import { Feed } from 'feed';
 import { readContentFiles } from "../lib/content-loader"
 
-export const generatedRssFeed = async () => {
-  const baseUrl = process.env.PRD_URL || '';
+export const createFeed = async () => {
+  const baseUrl = process.env.PRD_URL || 'https://blog.alfebelow.com';
   const date = new Date();
   // author の情報を書き換える
   const author = {
@@ -42,12 +42,5 @@ export const generatedRssFeed = async () => {
       date: new Date(post.published),
     });
   });
-
-  // フィード情報を public/rss 配下にディレクトリを作って保存
-  fs.writeFileSync('./public/feed.xml', feed.rss2());
-  fs.writeFileSync('./public/atom.xml', feed.atom1());
-  fs.writeFileSync('./public/feed.json', feed.json1());
-  return feed.rss2();
+  return feed;
 }
-
-export default generatedRssFeed;

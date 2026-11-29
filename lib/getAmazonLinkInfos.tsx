@@ -1,4 +1,4 @@
-import fs from "fs"
+import fs from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const filePath = "./public/amznUrls.txt";

@@ -1,14 +1,13 @@
-import Link from "next/link"
+import Link from "./Link"
 
 type PagerProps = {
   total: number;
   page: number;
   perPage: number;
-  href: string;
-  asCallback: (page: number) => string;
+  pageUrl: (page: number) => string;
 }
 const Pager = (props: PagerProps) => {
-  const { total, page, perPage, href, asCallback } = props
+  const { total, page, perPage, pageUrl } = props
 
   const prevPage = page > 1 ? page - 1 : null
   let nextPage = null
@@ -20,7 +19,7 @@ const Pager = (props: PagerProps) => {
     <div className="pager">
       <span className="pager-item">
         {prevPage ? (
-          <Link href={href} as={asCallback(prevPage)}>
+          <Link href={pageUrl(prevPage)}>
             {prevPage}
           </Link>
         ) : ``}
@@ -28,7 +27,7 @@ const Pager = (props: PagerProps) => {
       <span className="pager-item">{page}</span>
       <span className="pager-item">
         {nextPage ? (
-          <Link href={href} as={asCallback(nextPage)}>
+          <Link href={pageUrl(nextPage)}>
             {nextPage}
           </Link>
         ) : ``}

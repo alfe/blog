@@ -1,5 +1,5 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from "./Link";
+import Image from "./Image";
 
 const CATEGORY = [
   '本',
@@ -22,7 +22,7 @@ const Footer = () => {
         <ul>
           {CATEGORY.map((category) => (
             <li key={category}>
-              <Link href="/category/[category]" as={`/category/${category}`}>
+              <Link href={`/category/${category}`}>
                 {category}
               </Link>
             </li>
@@ -34,7 +34,7 @@ const Footer = () => {
         <ul>
           {BY_YEAR.map((byYear) => (
             <li key={byYear}>
-              <Link href="/byYear/[byYear]" as={`/byYear/${byYear}`}>
+              <Link href={`/byYear/${byYear}`}>
                 {byYear}
               </Link>
             </li>

@@ -1,0 +1,30 @@
+---
+import fs from 'node:fs';
+import Document from '../../Document.astro';
+import CategoryClient from '../../CategoryClient.astro';
+import CategoryPage from 'components/CategoryPage';
+import { renderComponent } from '../../renderComponent';
+import { readContentMetas } from 'lib/content-loader';
+
+/** 記事に使われているカテゴリーだけを公開する (フッターのカテゴリー欄と一致する) */
+export async function getStaticPaths() {
+  const categories = new Set<string>();
+  for (const post of readContentMetas({ fs })) {
+    for (const category of post.category ?? []) categories.add(category);
+  }
+  return [...categories].toSorted().map((category) => ({ params: { category } }));
+}
+
+const category = Astro.params.category ?? '';
+const props = {
+  canonicalPath: `/category/${category}`,
+  posts: readContentMetas({ fs }).filter((post) =>
+    (post.category ?? []).includes(category),
+  ),
+};
+const { body, head } = renderComponent(CategoryPage, props);
+---
+
+<Document head={head}>
+  <CategoryClient props={props} body={body} />
+</Document>

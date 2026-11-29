@@ -1,12 +1,12 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from "./Link";
+import Image from "./Image";
 
 const PostLinkItem = (props: { to: string; title: string; published: string | Date; thumbnail?: string; }) => {
   return <>
-    <Link className="post-teaser" href={props.to} as={props.to} prefetch={false}>
+    <Link className="post-teaser" href={props.to}>
       <div className="post-info">
         <h2>{props.title}</h2>
-        <div><span>{new Date(props.published).toLocaleDateString()}</span></div>
+        <div><span data-post-date={new Date(props.published).toISOString()}>{new Date(props.published).toLocaleDateString()}</span></div>
       </div>
       <div className="post-thumbnail">
         <Image 

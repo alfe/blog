@@ -1,0 +1,25 @@
+---
+import fs from 'node:fs';
+import Document from '../Document.astro';
+import Home from 'components/Home';
+import { renderComponent } from '../renderComponent';
+import { readContentMetas } from 'lib/content-loader';
+
+const MAX_COUNT = 10;
+const posts = readContentMetas({ fs });
+const props = {
+  posts: posts.slice(0, MAX_COUNT).map((post) => ({
+    title: post.title,
+    dirname: post.dirname,
+    slug: post.slug,
+    published: post.published,
+    thumbnail: post.thumbnail,
+  })),
+  hasArchive: posts.length > MAX_COUNT,
+};
+const { body, head } = renderComponent(Home, props);
+---
+
+<Document head={head}>
+  <Fragment set:html={body} />
+</Document>

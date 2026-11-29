@@ -15,7 +15,6 @@ export const Default = () => (
     <h3>h3 猫に学ぶ―いかに良く生きるか</h3>
     <div className="external-link-detail">
       <a href="https://www.amazon.co.jp/dp/462209049X?tag=ab1025-22&amp;linkCode=osi&amp;th=1&amp;psc=1" target="_blank" rel="noopener noreferrer">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="https://m.media-amazon.com/images/I/510hrSwBc+L._SL500_.jpg" className="external-link-detail-image" alt="猫に学ぶ――いかに良く生きるか" title="猫に学ぶ――いかに良く生きるか" />
       </a>
     <div className="external-link-detail-info">

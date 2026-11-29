@@ -1,0 +1,12 @@
+---
+const { props, body } = Astro.props
+---
+<div id="category-root" set:html={body}></div>
+<script type="application/json" id="category-props" set:html={JSON.stringify(props).replaceAll('<', '\\u003c')}></script>
+<script>
+  const root = document.getElementById('category-root')
+  if (root) {
+    const { hydrateCategory } = await import('./hydrate-category')
+    hydrateCategory(root, JSON.parse(document.getElementById('category-props')!.textContent!))
+  }
+</script>

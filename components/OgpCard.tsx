@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "./Image";
 import type { OgpData } from "lib/getOgpData";
 
 type OgpCardProps = {

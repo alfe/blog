@@ -1,9 +1,7 @@
-import fs from "fs"
-import Link from "next/link"
+import Link from "./Link"
 import Layout from "components/Layout"
 import OgpHeader from "components/OgpHeader"
 import PostLinkItem from "components/PostLinkItem"
-import { readContentMetas } from "lib/content-loader"
 
 type HomeProps = {
   posts: {
@@ -33,7 +31,7 @@ const Home = (props: HomeProps) => {
 
       {hasArchive ? (
         <div className="home-archive">
-          <Link href="/archive/[page]" as="/archive/2">さらに昔の記事</Link>
+          <Link href="/archive/2">さらに昔の記事</Link>
         </div>
       ) : ``}
 
@@ -49,24 +47,3 @@ const Home = (props: HomeProps) => {
   );
 }
 export default Home;
-
-export const getStaticProps = async () => {
-  const MAX_COUNT = 10
-  const posts = readContentMetas({ fs })
-  const hasArchive = posts.length > MAX_COUNT
-
-  return {
-    props: {
-      posts: posts
-        .slice(0, MAX_COUNT)
-        .map(post => ({
-          title: post.title,
-          dirname: post.dirname,
-          slug: post.slug,
-          published: post.published,
-          thumbnail: post.thumbnail,
-        })),
-      hasArchive,
-    }
-  }
-};

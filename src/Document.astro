@@ -1,0 +1,31 @@
+---
+const { head } = Astro.props
+const ga = process.env.GA_TRACKING_ID
+---
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+  <Fragment set:html={head} />
+  <script is:inline>
+    function settleImage(event) {
+      const image = event.target
+      if (!(image instanceof HTMLImageElement) || !image.hasAttribute('data-blog-image')) return
+      image.style.removeProperty('background-image')
+      if (event.type === 'error') image.style.removeProperty('color')
+    }
+    document.addEventListener('load', settleImage, true)
+    document.addEventListener('error', settleImage, true)
+  </script>
+  {ga && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>}
+  {ga && <script is:inline define:vars={{ ga }}>
+    window.dataLayer = window.dataLayer || []
+    function gtag(){window.dataLayer.push(arguments)}
+    gtag('js', new Date())
+    gtag('config', ga, { page_path: window.location.pathname })
+  </script>}
+</head><body><slot /><script is:inline>
+  for (const node of document.querySelectorAll('[data-post-date], .post-meta time[datetime]')) {
+    node.textContent = new Date(node.dataset.postDate || node.dateTime).toLocaleDateString()
+  }
+</script></body></html>

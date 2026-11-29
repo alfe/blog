@@ -1,4 +1,4 @@
-import Head from "next/head"
+import Head from "./Head"
 import { getAbsoluteUrl, SITE_TITLE } from "../lib/site"
 
 type OgpProps = {

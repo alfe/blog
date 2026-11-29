@@ -1,0 +1,39 @@
+---
+import fs from 'node:fs';
+import Document from '../../Document.astro';
+import Archive from 'components/Archive';
+import { renderComponent } from '../../renderComponent';
+import { listContentFiles, readContentMetas } from 'lib/content-loader';
+
+// getStaticPaths は Astro が-frontmatter から切り出して実行するため、使用する値は関数内で完結させる
+export async function getStaticPaths() {
+  const perPage = 10;
+  const files = await listContentFiles({ fs });
+  const pageCount = Math.ceil(files.length / perPage);
+  return Array.from({ length: pageCount }, (_, i) => ({
+    params: { page: `${i + 1}` },
+  }));
+}
+
+const COUNT_PER_PAGE = 10;
+const page = Number.parseInt(Astro.params.page ?? '1', 10);
+const posts = readContentMetas({ fs });
+const props = {
+  posts: posts.slice(COUNT_PER_PAGE * (page - 1), COUNT_PER_PAGE * page).map((post) => ({
+    title: post.title,
+    dirname: post.dirname,
+    slug: post.slug,
+    published: post.published,
+    thumbnail: post.thumbnail,
+  })),
+  page,
+  canonicalPath: `/archive/${page}`,
+  total: posts.length,
+  perPage: COUNT_PER_PAGE,
+};
+const { body, head } = renderComponent(Archive, props);
+---
+
+<Document head={head}>
+  <Fragment set:html={body} />
+</Document>

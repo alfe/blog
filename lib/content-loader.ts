@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import path from "path"
+import path from 'node:path'
 import { remark } from "remark"
 import remarkHtml from "remark-html"
 import matter from "gray-matter"
@@ -75,15 +75,26 @@ const readContentFile = async ({ fs, slug, dirname = '', filename }: { fs: any, 
   }
 }
 
+/**
+ * dev サーバーでは毎回読み直し、ビルド時には一度だけ実行する
+ */
 const memoize = <Args extends any[], T>(fn: (...args: Args) => T) => {
-  const cache: { value?: T } = {}
-  return (...args: Args): T => (cache.value ??= fn(...args))
-}
+  let done = false;
+  let value: T | undefined;
+  return (...args: Args): T => {
+    if (import.meta.env.DEV) return fn(...args);
+    if (!done) {
+      value = fn(...args);
+      done = true;
+    }
+    return value as T;
+  };
+};
 
 /**
  * Markdown のファイルの中身を全件パースして取得する
  *
- * Why: ビルド中に getStaticProps が記事ごとに呼び出すため、
+ * Why: ビルド中に 記事ページが記事ごとに呼び出すため、
  * メモ化しないと N×N の Markdown パースが走る。
  */
 const readContentFiles = memoize(async ({ fs }: { fs: any }) => {

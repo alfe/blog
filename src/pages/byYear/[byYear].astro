@@ -1,0 +1,28 @@
+---
+import fs from 'node:fs';
+import Document from '../../Document.astro';
+import Year from 'components/Year';
+import { renderComponent } from '../../renderComponent';
+import { readContentMetas } from 'lib/content-loader';
+
+/** 記事の実在する年だけを公開する (フッターの年別アーカイブからのリンクを担保する) */
+export async function getStaticPaths() {
+  const years = new Set(
+    readContentMetas({ fs }).map((post) => String(post.published).slice(0, 4)),
+  );
+  return [...years].toSorted().map((byYear) => ({ params: { byYear } }));
+}
+
+const byYear = Astro.params.byYear ?? '';
+const props = {
+  canonicalPath: `/byYear/${byYear}`,
+  posts: readContentMetas({ fs }).filter(
+    (post) => String(post.published).slice(0, 4) === byYear,
+  ),
+};
+const { body, head } = renderComponent(Year, props);
+---
+
+<Document head={head}>
+  <Fragment set:html={body} />
+</Document>

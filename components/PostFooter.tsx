@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "./Link"
 
 type Post = {
   dirname: string;
@@ -12,8 +12,8 @@ const PostFooter = (props: { prevPage?: Post; nextPage?: Post }) => {
       {prevPage ? (
         <Link
           className="post-teaser"
-          href={`/entry${prevPage?.dirname === '//' ? '/' : prevPage?.dirname}${prevPage?.slug}`}
-          as={`/entry${prevPage?.dirname === '//' ? '/' : prevPage?.dirname}${prevPage?.slug}`}>
+
+          href={`/entry${prevPage?.dirname === '//' ? '/' : prevPage?.dirname}${prevPage?.slug}`}>
           <span>&lt; {prevPage?.title}</span>
         </Link>
       ) : (
@@ -22,8 +22,8 @@ const PostFooter = (props: { prevPage?: Post; nextPage?: Post }) => {
       {nextPage ? (
         <Link
           className="post-teaser right"
-          href={`/entry${nextPage?.dirname === '//' ? '/' : nextPage?.dirname}${nextPage?.slug}`}
-          as={`/entry${nextPage?.dirname === '//' ? '/' : nextPage?.dirname}${nextPage?.slug}`}>
+
+          href={`/entry${nextPage?.dirname === '//' ? '/' : nextPage?.dirname}${nextPage?.slug}`}>
           <span>{nextPage?.title} &gt;</span>
         </Link>
       ) : (

@@ -1,4 +1,4 @@
-const nextCoreWebVitals = require('eslint-config-next/core-web-vitals')
+const parser = require('@typescript-eslint/parser')
 const storybook = require('eslint-plugin-storybook')
 
 module.exports = [
@@ -11,9 +11,10 @@ module.exports = [
       'build/**',
       'storybook-static/**',
       'public/**',
-      'next-env.d.ts',
+      'dist/**',
+      '.astro/**',
     ],
   },
-  ...nextCoreWebVitals,
+  { files: ['**/*.ts', '**/*.tsx'], languageOptions: { parser } },
   ...storybook.configs['flat/recommended'],
 ]

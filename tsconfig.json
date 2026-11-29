@@ -8,9 +8,6 @@
       "components/*": [
         "components/*"
       ],
-      "pages/*": [
-        "pages/*"
-      ],
       "styles/*": [
         "styles/*"
       ]
@@ -36,7 +33,6 @@
     "jsx": "react-jsx"
   },
   "include": [
-    "next-env.d.ts",
     "types/**/*.d.ts",
     "**/*.ts",
     "**/*.tsx",
@@ -44,6 +40,12 @@
   ],
   "exclude": [
     "node_modules",
-    "public"
+    "public",
+    "dist",
+    "out",
+    "build",
+    ".next",
+    ".netlify",
+    "storybook-static"
   ]
 }

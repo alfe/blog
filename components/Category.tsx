@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "./Link";
 
 const Category = (props: { category: string[] }) => {
   return (
@@ -6,8 +6,7 @@ const Category = (props: { category: string[] }) => {
       {(props.category || []).map(category => (
         <Link 
           key={category} 
-          href="/category/[category]" 
-          as={`/category/${category}`}
+          href={`/category/${category}`}
           tabIndex={0}
           aria-label={`${category}カテゴリーの記事一覧`}
         >

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Head from "next/head"
-import Link from "next/link"
+import Head from "./Head"
+import Link from "./Link"
 import Footer from "./Footer";
 import { getAbsoluteUrl, SITE_TITLE } from "../lib/site";
 
@@ -18,7 +18,7 @@ const Layout = (props: { title?: string; canonicalPath: string; children: ReactN
 
       <header>
         <h1 className="site-title">
-          <Link href="/" prefetch={false}>{SITE_TITLE}</Link>
+          <Link href="/">{SITE_TITLE}</Link>
         </h1>
       </header>
 

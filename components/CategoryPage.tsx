@@ -1,8 +1,6 @@
-import fs from "fs"
 import PostLinkItem from "components/PostLinkItem"
 import Layout from "components/Layout"
 import OgpHeader from "components/OgpHeader"
-import { readContentMetas } from "lib/content-loader"
 import { useMemo, useState } from "react"
 
 type Post = {
@@ -145,26 +143,3 @@ const Category = (props: categoryProps) => {
 }
 
 export default Category;
-
-export const getStaticProps = async ({ params }: { params: any }) => {
-  const posts = readContentMetas({ fs })
-  return {
-    props: {
-      canonicalPath: `/category/${params.category}`,
-      posts: posts.filter(
-        (post: any) => post.category?.find((category: string) => category === params.category)
-      ),
-    }
-  }
-};
-
-export const getStaticPaths = async () => {
-  const paths = [
-    { params: { category: '本' } },
-    { params: { category: 'プログラム' } },
-    { params: { category: 'LifeHack' } },
-    { params: { category: 'レビュー' } },
-    { params: { category: '雑記' } },
-  ];
-  return { paths: paths, fallback: false }
-}
