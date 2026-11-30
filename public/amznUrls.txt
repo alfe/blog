@@ -436,3 +436,11 @@
 {"url":"https://www.amazon.co.jp/dp/B09LVJC8QK","title":"戦略思想史入門　──孫子からリデルハートまで (ちくま新書)","bylineInfo":"西田陽一(著)","imgUrl":"https://m.media-amazon.com/images/I/71QplCdp3hL._SY425_.jpg"}
 {"url":"https://www.amazon.co.jp/dp/B0H6B1FWBG","title":"鳥たちはなぜ都会を選んだのか 都市鳥ウォッチング図鑑","bylineInfo":"柴田佳秀(著),安斉俊(イラスト)","imgUrl":"https://m.media-amazon.com/images/I/91a6-K8IAVL._SY385_.jpg"}
 {"url":"https://www.amazon.co.jp/dp/B0B3RHWX75","title":"押す図鑑　ボタン　～気になるコレクション～","bylineInfo":"西村まさゆき(著,編集)","imgUrl":"https://m.media-amazon.com/images/I/71N0Xv9AwNL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/4864103542","title":"愛しき駄文具","bylineInfo":"きだてたく(著)形式:単行本","imgUrl":"https://m.media-amazon.com/images/I/713UeWe7e3L._SY425_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/4862380905","title":"そう、これも骨董なのです。","bylineInfo":"勝見充男(著)形式:単行本（ソフトカバー）","imgUrl":"https://m.media-amazon.com/images/I/81SUGGplL0L._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0HG9LTMBH","title":"北川進先生に、人生と多孔性金属錯体について聞いてみた (講談社＋α新書)","bylineInfo":"北川進(著),緑慎也(著)","imgUrl":"https://m.media-amazon.com/images/I/81diF9jnLWL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0GTSZGHPT","title":"クイズで学ぶUIデザイン ユーザビリティの基本が身につく50問","bylineInfo":"安原七重(著)","imgUrl":"https://m.media-amazon.com/images/I/716JmIMJ-aL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0BWC6M25B","title":"“食べる力”を落とさない！新しい「歯」のトリセツ","bylineInfo":"照山裕子(著)","imgUrl":"https://m.media-amazon.com/images/I/817vI-JSkCL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0GGH8YGW9","title":"心を持つAIは作れるのか？　いや、そもそも人に心はあるのか？ (PHP新書)","bylineInfo":"前野隆司(著)","imgUrl":"https://m.media-amazon.com/images/I/81SPDzo9ZUL._SY425_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0HRJ1V78P","title":"船体解剖図KAI 改　ナゾに満ちた船の内部を徹底図解！","bylineInfo":"プニップクルーズ/中村辰美(著)","imgUrl":"https://m.media-amazon.com/images/I/81lVbbpHpaL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0DJNLPFND","title":"図解即戦力　水処理のしくみとビジネスがこれ1冊でしっかりわかる教科書","bylineInfo":"原田篤史(著)","imgUrl":"https://m.media-amazon.com/images/I/81BMcMg-7FL._SY385_.jpg"}

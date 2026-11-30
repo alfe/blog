@@ -49,7 +49,7 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
   },
   staged: {
-    '*': ['vp check --fix', 'vp run check:astro', 'vp test'],
+    '*': ['vp check --fix', () => 'vp run check:astro', () => 'vp test'],
     'content/**/*.md': 'vp exec textlint --fix',
   },
   fmt: {

@@ -80,7 +80,6 @@
     "vite-plus": "^1.8.0"
   },
   "resolutions": {
-    "unified": "11.0.5",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vitest": "5.1.1"
   },
