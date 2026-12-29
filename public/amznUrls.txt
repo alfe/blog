@@ -444,3 +444,8 @@
 {"url":"https://www.amazon.co.jp/dp/B0GGH8YGW9","title":"心を持つAIは作れるのか？　いや、そもそも人に心はあるのか？ (PHP新書)","bylineInfo":"前野隆司(著)","imgUrl":"https://m.media-amazon.com/images/I/81SPDzo9ZUL._SY425_.jpg"}
 {"url":"https://www.amazon.co.jp/dp/B0HRJ1V78P","title":"船体解剖図KAI 改　ナゾに満ちた船の内部を徹底図解！","bylineInfo":"プニップクルーズ/中村辰美(著)","imgUrl":"https://m.media-amazon.com/images/I/81lVbbpHpaL._SY385_.jpg"}
 {"url":"https://www.amazon.co.jp/dp/B0DJNLPFND","title":"図解即戦力　水処理のしくみとビジネスがこれ1冊でしっかりわかる教科書","bylineInfo":"原田篤史(著)","imgUrl":"https://m.media-amazon.com/images/I/81BMcMg-7FL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/488574590X","title":"気になる隣のソロキャンプ","bylineInfo":"スリーシーズン(編集)形式:単行本（ソフトカバー）","imgUrl":"https://m.media-amazon.com/images/I/71CCrBVJJaL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0HJYW6FSN","title":"「人と働く」の再設計","bylineInfo":"梅崎修(著)","imgUrl":"https://m.media-amazon.com/images/I/81iVsdn9xyL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0HNMVFBT3","title":"「なまけものの通りみち」をつくろう: 生物多様性を育む生物回廊 (岩波ジュニア新書)","bylineInfo":"足立力也(著)","imgUrl":"https://m.media-amazon.com/images/I/91dXeOiI6sL._SY425_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B0HF3WNHRT","title":"休息パラドックス　「どれだけ休んでも、疲れがとれない」を解消する本当の休み方 (三笠書房　電子書籍)","bylineInfo":"菅原洋平(著)","imgUrl":"https://m.media-amazon.com/images/I/61HIOBfvLrL._SY385_.jpg"}
+{"url":"https://www.amazon.co.jp/dp/B09YTRT3KY","title":"実践ゲームUIデザイン コンセプト策定から実装のコツまで","bylineInfo":"太田垣沙也子(著)","imgUrl":"https://m.media-amazon.com/images/I/71G1S4GdcrL._SY385_.jpg"}
