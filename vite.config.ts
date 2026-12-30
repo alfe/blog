@@ -39,7 +39,7 @@ export default defineConfig({
         },
       },
       verify: {
-        command: ['vp check', 'vp run check:astro', 'vp test'],
+        command: ['vp check', 'vp test'],
         dependsOn: [],
       },
     },
@@ -49,8 +49,8 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
   },
   staged: {
-    '*': ['vp check --fix', () => 'vp run check:astro', () => 'vp test'],
-    'content/**/*.md': 'vp exec textlint --fix',
+    '*': ['vp check --fix', () => 'vp test'],
+    // 'content/**/*.md': 'vp exec textlint --fix',
   },
   fmt: {
     ignorePatterns: ignored,

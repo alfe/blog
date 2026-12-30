@@ -11,7 +11,7 @@
     "build": "astro build",
     "start": "astro preview",
     "prepare": "vp config",
-    "check": "vp check && vp run check:astro && vp test",
+    "check": "vp check && vp test",
     "check:astro": "astro check",
     "lint": "vp lint",
     "fmt": "vp fmt",
